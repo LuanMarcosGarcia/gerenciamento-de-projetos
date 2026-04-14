@@ -1,0 +1,5 @@
+core
+domain
+main
+schemas
+services
