@@ -24,5 +24,3 @@ class User(SQLModel, table=True):
     # Relacionamentos do USER
     projects_owned: List["Project"] = Relationship(back_populates="owner")
     tasks_assigned: List["Task"] = Relationship(back_populates="assigned_to")
-    projects_as_member: List["Project"] = Relationship(
-        back_populates="members", link_model="ProjectMember")

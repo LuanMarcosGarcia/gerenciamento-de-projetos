@@ -1,8 +1,6 @@
 from sqlmodel import SQLModel, Field, Relationship
 from typing import Optional
 from datetime import datetime
-from .user import User
-from .project import Project
 
 
 class Task(SQLModel, table=True):
@@ -18,5 +16,6 @@ class Task(SQLModel, table=True):
     project_id: int = Field(foreign_key="projects.id")
     assigned_to_id: Optional[int] = Field(default=None, foreign_key="users.id")
 
-    project: Project = Relationship(back_populates="tasks")
-    assigned_to: Optional[User] = Relationship(back_populates="tasks_assigned")
+    project: "Project" = Relationship(back_populates="tasks")
+    assigned_to: Optional["User"] = Relationship(
+        back_populates="tasks_assigned")
