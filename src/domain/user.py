@@ -20,7 +20,3 @@ class User(SQLModel, table=True):
     role: UserRole = Field(default=UserRole.MEMBER)
     is_active: bool = Field(default=True)
     created_at: datetime = Field(default_factory=datetime.utcnow)
-
-    # Relacionamentos do USER
-    projects_owned: List["Project"] = Relationship(back_populates="owner")
-    tasks_assigned: List["Task"] = Relationship(back_populates="assigned_to")

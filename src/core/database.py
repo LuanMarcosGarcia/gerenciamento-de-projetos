@@ -1,5 +1,7 @@
-from sqlmodel import SQLModel, create_engine, Session
+from sqlmodel import SQLModel, Session, select, create_engine
 from src.core.config import get_settings
+from src.domain.user import User, UserRole
+from src.core.security import hash_password
 
 settings = get_settings()
 
@@ -16,3 +18,23 @@ def get_session():
 
 def create_all_tables():
     SQLModel.metadata.create_all(engine)
+
+    with Session(engine) as session:
+        admin_exists = session.exec(select(User).where(
+            User.role == UserRole.ADMIN)).first()
+
+        if not admin_exists:
+            admin = User(
+                email="admin@projeto.com",
+                hashed_password=hash_password("admin123"),
+                full_name="Administrador",
+                role=UserRole.ADMIN,
+                is_active=True
+            )
+            session.add(admin)
+            session.commit()
+            print("Usuário admin inicial criado:")
+            print("Email: admin@projeto.com")
+            print("Senha: admin123")
+        else:
+            print("Usuário admin já existe.")

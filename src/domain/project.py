@@ -15,6 +15,3 @@ class Project(SQLModel, table=True):
     progress: float = Field(default=0.0, ge=0.0, le=100.0)
 
     owner_id: Optional[int] = Field(default=None, foreign_key="users.id")
-    owner: Optional["User"] = Relationship(back_populates="projects_owned")
-
-    tasks: List["Task"] = Relationship(back_populates="project")
